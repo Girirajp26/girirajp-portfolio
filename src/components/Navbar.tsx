@@ -1,70 +1,84 @@
-﻿'use client';
-import { useState } from 'react';
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 interface NavbarProps {
-  onNavigate?: (section: string) => void;
+  name: string;
+  routes: readonly { href: string; label: string }[];
 }
 
-export default function Navbar({ onNavigate }: NavbarProps) {
+export default function Navbar({ name, routes }: NavbarProps) {
   const [open, setOpen] = useState(false);
-  
-  const handleNavClick = (section: string) => {
-    if (onNavigate) {
-      onNavigate(section);
-    } else {
-      // Fallback to route navigation when used in routed pages
-      const href = section === 'home' ? '/' : `/${section}`;
-      window.location.assign(href);
-    }
-    setOpen(false);
-  };
-  
-  return (
-    <>
-      <button
-        aria-label="menu"
-        onClick={() => setOpen(!open)}
-        className="fixed top-5 right-5 z-50 w-12 h-12 rounded-lg border-2 border-slate-600 bg-slate-900/90 flex flex-col items-center justify-center gap-1.5 hover:border-indigo-500 transition"
-      >
-        <span className={`w-6 h-[3px] bg-white transition ${open ? 'rotate-45 translate-y-2' : ''}`} />
-        <span className={`w-6 h-[3px] bg-white transition ${open ? 'opacity-0' : ''}`} />
-        <span className={`w-6 h-[3px] bg-white transition ${open ? '-rotate-45 -translate-y-2' : ''}`} />
-      </button>
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const close = () => setOpen(false);
 
-      <div className={`fixed top-0 right-0 h-screen w-72 bg-slate-900/95 border-l border-slate-700 backdrop-blur-lg z-40 transition-transform ${open ? 'translate-x-0' : 'translate-x-full'}`}>
-        <nav className="pt-24 px-6 space-y-3">
-          {[
-            { section: 'home', label: 'Home' },
-            { section: 'about', label: 'About Me' },
-            { section: 'experience', label: 'Experience' },
-            { section: 'projects', label: 'Projects' },
-            { section: 'contact', label: 'Contact' },
-          ].map((item) => (
-            onNavigate ? (
-              <button
-                key={item.section}
-                onClick={() => handleNavClick(item.section)}
-                className="w-full text-left px-4 py-3 rounded-md font-semibold text-white border border-transparent hover:border-indigo-500 hover:bg-indigo-500/10 transition"
-              >
-                {item.label}
-              </button>
-            ) : (
-              <a
-                key={item.section}
-                href={item.section === 'home' ? '/' : `/${item.section}`}
-                onClick={() => setOpen(false)}
-                className="block px-4 py-3 rounded-md font-semibold text-white border border-transparent hover:border-indigo-500 hover:bg-indigo-500/10 transition"
-              >
-                {item.label}
-              </a>
-            )
-          ))}
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
+  return (
+    <header
+      className="relative z-20 mx-auto w-full max-w-[1500px] px-4 md:px-6 xl:px-8"
+      // Close when focus leaves, so the open menu never covers the focused element.
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+    >
+      <div className="flex min-h-16 items-center justify-between gap-4 border-b border-edge px-2 md:min-h-[4.5rem] md:px-6">
+        <Link
+          href="/"
+          aria-label={`GP, ${name}, home`}
+          onClick={close}
+          className="flex min-h-11 items-center font-serif text-4xl text-silver transition-colors duration-200 hover:text-white"
+        >
+          GP
+        </Link>
+
+        <button
+          ref={toggleRef}
+          type="button"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen(!open)}
+          className="flex min-h-11 cursor-pointer items-center gap-3 text-lg md:hidden"
+        >
+          Menu
+          <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5" className="size-7">
+            <path d={open ? "M5 5l14 14M19 5 5 19" : "M2 6h20M2 12h20M2 18h20"} />
+          </svg>
+        </button>
+
+        <nav
+          id="site-menu"
+          aria-label="Main"
+          className={`${open ? "block" : "hidden"} absolute inset-x-4 top-full mt-3 rounded-2xl border border-edge bg-card p-3 shadow-2xl shadow-black md:static md:mt-0 md:block md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
+        >
+          <ul className="md:flex md:flex-wrap md:justify-end md:gap-x-9 xl:gap-x-12">
+            {routes.map(({ href, label }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  aria-current={pathname === href ? "page" : undefined}
+                  onClick={close}
+                  className="flex min-h-12 items-center rounded-lg px-3 text-lg underline decoration-transparent underline-offset-8 transition-colors duration-200 hover:decoration-silver aria-[current=page]:decoration-white md:min-h-11 md:px-0 md:text-base xl:text-lg"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
       </div>
-
-      {open && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-30" onClick={() => setOpen(false)} />
-      )}
-    </>
+    </header>
   );
 }

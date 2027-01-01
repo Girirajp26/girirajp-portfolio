@@ -1,0 +1,55 @@
+/* One grid for every breakpoint. DOM order follows the mobile reading order. */
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "intro intro"
+    "about about"
+    "experience experience"
+    "work work"
+    "education education"
+    "skills skills"
+    "social social";
+}
+
+/* Education and Technical skills sit side by side only when both stay readable. */
+@media (min-width: 35rem) {
+  .grid {
+    grid-template-areas:
+      "intro intro"
+      "about about"
+      "experience experience"
+      "work work"
+      "education skills"
+      "social social";
+  }
+}
+
+@media (min-width: 48rem) {
+  .grid {
+    gap: 16px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:
+      "intro about"
+      "experience experience"
+      "work education"
+      "work skills"
+      "social social";
+  }
+}
+
+@media (min-width: 80rem) {
+  .grid {
+    gap: 17px;
+    grid-template-columns: minmax(0, 24fr) minmax(0, 43fr) minmax(0, 33fr);
+    grid-template-rows: 2.15fr 1fr 0.45fr 1.25fr;
+    grid-template-areas:
+      "intro about work"
+      "intro about education"
+      "social about education"
+      "social experience skills";
+    /* Fill the screen where possible, without stretching on tall displays. */
+    min-height: clamp(44rem, 100svh - 8.5rem, 58rem);
+  }
+}

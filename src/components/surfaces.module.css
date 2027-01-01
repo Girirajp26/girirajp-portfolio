@@ -1,0 +1,22 @@
+/* Tile backgrounds shared by every page. Pictures rather than live gradients, noise and blur, which
+   stall the first paint. The --bg- pictures come from scripts/make-backgrounds.mjs. */
+
+/* Fine grain, repeated, over a soft gradient. */
+.card {
+  background:
+    url("../assets/images/grain.webp"),
+    var(--bg-card) 0 0 / 100% 100% var(--color-card);
+}
+
+.lit::before,
+.drape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg-glow) 0 0 / 100% 100%;
+}
+
+/* Soft folds of dark fabric. */
+.drape::before {
+  background-image: var(--bg-drape);
+}

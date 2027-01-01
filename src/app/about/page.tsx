@@ -1,59 +1,81 @@
-import Navbar from "@/components/Navbar";
+import architecture from "@/assets/images/architecture-illustration.webp";
+import LeafShadow from "@/components/LeafShadow";
+import PageShell, { NextPages, PageTitle, SectionTitle } from "@/components/PageShell";
+import SkillArt from "@/components/SkillArt";
+import surfaces from "@/components/surfaces.module.css";
+import { Tile, TileImage } from "@/components/Tile";
+import { profile } from "@/content/profile";
+import { skillGroups } from "@/content/skills";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata(
+  "/about",
+  "Technical background, interests and skills of Giriraj Patel, a Computer Science student at Virginia Tech.",
+  "About Me",
+);
+
+const [opening, ...story] = profile.introduction;
+const nextPages = [
+  { href: "/experience", label: "Experience" },
+  { href: "/contact", label: "Get in touch" },
+];
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen px-6 py-16">
-      <Navbar />
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-5xl md:text-6xl font-bold mb-16">About Me</h1>
-        <div className="flex flex-col md:flex-row items-start gap-12 mb-20">
-          <div className="w-full md:w-1/3 flex-shrink-0">
-            <img
-              src="/images/your-photo.jpg"
-              alt="Giriraj Patel"
-              className="w-full max-w-sm rounded-2xl shadow-2xl"
-            />
-          </div>
-          <div className="w-full md:w-2/3 space-y-6">
-            <h2 className="text-3xl font-bold text-white">Hello, I'm Giriraj</h2>
-            <p className="text-base text-slate-300 leading-relaxed">
-              Hi, I'm Giriraj Patel and I am a student at Virginia Tech studying Computer Science and Economics. I chose this field out of a deep passion for problem-solving and a desire to build software that addresses real-world challenges.
+    <PageShell>
+      <div className="grid gap-3 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-4">
+        <Tile className="group min-h-[max(20rem,80vw)] justify-end p-5 md:min-h-[34rem] md:p-7 xl:min-h-[40rem] xl:p-9">
+          <TileImage
+            src={architecture}
+            eager
+            sizes="(min-width: 1500px) 640px, (min-width: 1280px) 45vw, (min-width: 768px) 73vh, 100vw"
+            className="object-[42%_50%]"
+          />
+          <span className="absolute inset-0 -z-10 bg-(image:--bg-fade-about) bg-size-[100%_100%]" />
+          <PageTitle>About Me</PageTitle>
+        </Tile>
+
+        <Tile className={`${surfaces.card} ${surfaces.lit} justify-end p-5 pt-28 md:p-8 md:pt-28 xl:p-12`}>
+          <LeafShadow />
+          <div className="relative">
+            <h2 className="text-3xl xl:text-[2.25rem]">Hello, I’m {profile.firstName}</h2>
+            <p className="mt-5 font-serif text-[1.375rem] leading-snug md:text-2xl md:leading-snug xl:mt-7 xl:text-[2rem] xl:leading-[1.3]">
+              {opening}
             </p>
-            <p className="text-base text-slate-300 leading-relaxed">
-              For the past years, I've had the privilege of interning at various organizations including Legal Chain, where I was trusted by the Founder & CEO to deliver accurate, timely, and well-considered work under pressure. I am a proactive learner who quickly adapts to new challenges, consistently seeking to improve the quality of work across my team.
-            </p>
-            <p className="text-base text-slate-300 leading-relaxed">
-              At Virginia Tech, I'm deeply involved in community leadership, currently serving as President of the Society of Indian Americans, where I lead a 400+ member organization. I thrive on the logistics of planning and executing large-scale events that celebrate and strengthen the brown community.
-            </p>
-            <p className="text-base text-slate-300 leading-relaxed">
-              I am currently working toward my Bachelor's degree, where I continue to grow my technical and business skills through research, projects and experiences. I believe technology and business together will continue to shape the world, and I aim to make a meaningful impact as a results-driven professional.
-            </p>
-          </div>
-        </div>
-        <div className="mt-32">
-          <h2 className="text-3xl font-bold mb-12 text-white">Beyond Coding</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            <div>
-              <h3 className="text-xl font-bold text-white mb-4">Wellness</h3>
-              <p className="text-slate-300 leading-relaxed">
-                I am passionate about staying active through regular fitness training. For me, working out is about more than health—it's about the discipline and focus required to maintain peak performance in my tech career.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-white mb-4">Community</h3>
-              <p className="text-slate-300 leading-relaxed">
-                As President of the Society of Indian Americans, I lead a 400+ member organization. I thrive on the logistics of planning and executing large-scale events that celebrate and strengthen my brown community.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-white mb-4">Exploration</h3>
-              <p className="text-slate-300 leading-relaxed">
-                When I'm not coding, you'll find me behind the wheel enjoying a long drive or lost in a good book. I value the perspective gained from both quiet study and the freedom of the open road.
-              </p>
+            <div className="mt-7 grid gap-5 border-t border-edge pt-6 xl:mt-10 xl:grid-cols-2 xl:gap-10 xl:pt-8">
+              {story.map((paragraph) => (
+                <p key={paragraph} className="leading-relaxed text-silver xl:text-lg xl:leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </div>
-        </div>
+        </Tile>
       </div>
-    </main>
+
+      <section id="technical-skills" aria-labelledby="technical-skills-title" className="scroll-mt-4">
+        <SectionTitle id="technical-skills-title">Technical skills</SectionTitle>
+        <div className="grid gap-3 md:grid-cols-2 md:gap-4 xl:grid-cols-4">
+          {skillGroups.map((group) => (
+            <Tile key={group.id} className={surfaces.card}>
+              <SkillArt group={group.id} />
+              <div className="border-t border-edge p-5 md:p-6">
+                <h3 className="wrap-anywhere text-2xl xl:text-[1.75rem]">{group.name}</h3>
+                <p className="mt-2 text-silver">{group.context}</p>
+                <ul className="mt-5 divide-y divide-edge border-t border-edge text-lg">
+                  {group.skills.map((skill) => (
+                    <li key={skill} className="wrap-anywhere py-3 last:pb-0">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Tile>
+          ))}
+        </div>
+      </section>
+
+      <NextPages links={nextPages} />
+    </PageShell>
   );
 }
