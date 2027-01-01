@@ -25,4 +25,5 @@ Before publishing, confirm that:
 
 - every claim and number can be supported, and your own part is clear in team projects;
 - nothing comes from an employer's internal systems, code, data or screenshots;
+- any AI assistance is disclosed;
 - links work and do not lead to private material.

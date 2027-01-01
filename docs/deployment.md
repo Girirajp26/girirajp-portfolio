@@ -5,11 +5,11 @@
 - The production domain is https://girirajpatel.dev, set once in `src/lib/site.ts`. The original
   `girirajp-portfolio.vercel.app` address also works; canonical links point search engines to the new domain.
 - Vercel's production branch is `main`. Merging into it publishes the site.
-- Until this release is merged, production serves commit `5a97fe5`, deployed from the CLI on 27 January 2026.
+- Before the redesign, production served commit `5a97fe5`, deployed from the CLI on 27 January 2026.
 - GitHub's default branch is still `master`. It differs from `main` only by an unneeded archive.
   Neither is protected.
 
-## First release
+## Releasing
 
 1. Push only the release branch.
 2. Open a pull request from it into `main`, not the default `master`. CI runs on pull requests,

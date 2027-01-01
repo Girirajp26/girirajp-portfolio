@@ -221,7 +221,12 @@ test("the gallery shows every published project", async ({ page }) => {
   test.skip(!hasProjects, "No approved projects yet");
   await page.goto("/projects");
   await expect(page.getByRole("article")).toHaveCount(projects.length);
-  for (const { name } of projects) await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+  for (const { name } of projects) {
+    const heading = page.getByRole("heading", { name, exact: true });
+    await expect(heading).toBeVisible();
+    // The owner used AI assistance on every project so far, and each card says so.
+    await expect(page.getByRole("article").filter({ has: heading })).toContainText("AI assistance");
+  }
   // Every picture loads and is described.
   for (const image of await page.getByRole("article").getByRole("img").all()) {
     await image.scrollIntoViewIfNeeded();
