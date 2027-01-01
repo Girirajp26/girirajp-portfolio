@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Giriraj Patel: Portfolio
 
-## Getting Started
+Personal portfolio built with Next.js (App Router), React, TypeScript and Tailwind CSS.
+Production: https://girirajpatel.dev
 
-First, run the development server:
+## Setup
+
+Requires Node.js 24. With nvm for Windows: `nvm install 24`, then `nvm use 24`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npx playwright install --only-shell chromium   # once, for browser tests
+npm run dev                                    # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No environment variables are needed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+|---|---|
+| `npm run lint` | ESLint, with warnings treated as errors |
+| `npm run typecheck` | Generate route types and run TypeScript |
+| `npm run build` | Production build |
+| `npm test` | Browser and accessibility tests against the production build |
+| `npm run check` | All of the above, in order |
 
-## Learn More
+`npm test` needs an up-to-date `npm run build`. It uses Chromium. To cover Firefox and WebKit too, run
+`npx playwright install firefox webkit` once, then set `ALL_BROWSERS=1` before `npm test`.
 
-To learn more about Next.js, take a look at the following resources:
+## Where things live
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Path | Contents |
+|---|---|
+| `src/content/` | All professional content, typed. Edit text here, not in pages. |
+| `src/app/` | Routes, layout, metadata, `robots.txt` and sitemap |
+| `scripts/make-backgrounds.mjs` | Generates the soft backgrounds in `src/app/backgrounds.css` |
+| `src/components/` | Shared components |
+| `src/assets/images/` | Optimized images used by the site |
+| `tests/e2e/` | Playwright tests |
+| `docs/` | [Content status](docs/content-status.md), [adding projects](docs/adding-projects.md) and [deployment](docs/deployment.md) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Contributor and AI-assistant rules are in [AGENTS.md](AGENTS.md).
