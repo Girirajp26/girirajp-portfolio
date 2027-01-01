@@ -282,7 +282,10 @@ for (const width of [320, 390, 600, 768, 1024, 1280, 1440, 1920]) {
             .filter((element) => !element.closest(".sr-only") && !element.closest("[aria-hidden]"))
             .filter((element) => {
               const tile = (element.closest("main .overflow-hidden") ?? root).getBoundingClientRect();
-              const box = element.getBoundingClientRect();
+              // Measure the text itself: a long word can stick out of its element's box.
+              const text = document.createRange();
+              text.selectNodeContents(element);
+              const box = text.getBoundingClientRect();
               return box.right > tile.right + 1 || box.bottom > tile.bottom + 1 || box.top < tile.top - 1;
             })
             .map((element) => element.textContent);

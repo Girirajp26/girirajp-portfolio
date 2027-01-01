@@ -44,8 +44,8 @@ export default function ExperiencePage() {
               key={entry.institution}
               className={`${surfaces.card} ${surfaces.lit} justify-end p-5 md:p-7 xl:p-8`}
             >
-              <div className="relative">
-                <h3 className="wrap-anywhere text-[1.75rem] leading-tight xl:text-[2.25rem]">{entry.institution}</h3>
+              <div className="relative wrap-anywhere">
+                <h3 className="text-[1.75rem] leading-tight xl:text-[2.25rem]">{entry.institution}</h3>
                 <p className="mt-3 text-lg leading-relaxed">
                   {entry.degree}
                   {entry.minor && <span className="block">Minor in {entry.minor}</span>}

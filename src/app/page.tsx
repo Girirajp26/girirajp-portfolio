@@ -44,7 +44,7 @@ export default function HomePage() {
             </p>
             <Link
               href={hasProjects ? "/projects" : "/experience"}
-              className="group mt-6 inline-flex min-h-11 items-center gap-4 border-b border-white text-lg transition-colors duration-200 hover:border-silver hover:text-silver xl:mt-9"
+              className="group mt-6 inline-flex min-h-11 flex-wrap items-center gap-x-4 border-b border-white text-lg transition-colors duration-200 hover:border-silver hover:text-silver xl:mt-9"
             >
               Explore my work
               <ArrowRight className="size-6 transition-transform duration-200 group-hover:translate-x-1" />
